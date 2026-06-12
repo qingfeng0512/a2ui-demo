@@ -6,6 +6,13 @@
 /* Base Styles - High Contrast */
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -545,11 +552,11 @@ h1, h2, h3, h4, h5, h6 {
 /* Learning Section - Grid System */
 .learning-section {
   position: relative;
-  background: #0F172A;
+  background: white;
   border-radius: 0;
   padding: 64px;
   /* Art Deco decorative border */
-  border: 3px solid #0F172A;
+  border: 3px solid #E2E8F0;
   margin-bottom: 48px;
   overflow: hidden;
 }
@@ -563,7 +570,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100px;
   height: 100px;
   background: #4285F4;
-  opacity: 0.15;
+  opacity: 0.2;
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
@@ -575,7 +582,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100px;
   height: 100px;
   background: #0F9D58;
-  opacity: 0.15;
+  opacity: 0.2;
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
@@ -583,7 +590,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 42px;
   font-weight: 900;
   margin: 0 0 48px 0;
-  color: #FFFFFF;
+  color: #0F172A;
   font-family: 'Archivo Black', sans-serif;
   text-align: center;
   position: relative;
@@ -610,14 +617,14 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0;
   position: relative;
   z-index: 1;
-  border: 2px solid #1E293B;
+  border: 2px solid #E2E8F0;
 }
 
 .learning-card {
-  background: #1E293B;
+  background: #F8FAFC;
   padding: 32px;
-  border-right: 2px solid #334155;
-  border-bottom: 2px solid #334155;
+  border-right: 2px solid #E2E8F0;
+  border-bottom: 2px solid #E2E8F0;
 }
 
 .learning-card:nth-child(3n) {
@@ -632,7 +639,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 20px;
   font-weight: 700;
   margin: 0 0 20px 0;
-  color: #FFFFFF;
+  color: #0F172A;
   font-family: 'Archivo Black', sans-serif;
 }
 
@@ -684,11 +691,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .step {
   padding: 16px 24px;
-  background: #334155;
-  border-bottom: 1px solid #475569;
+  background: #F1F5F9;
+  border-bottom: 1px solid #E2E8F0;
   font-weight: 500;
   font-size: 14px;
-  color: #E2E8F0;
+  color: #475569;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -725,7 +732,9 @@ h1, h2, h3, h4, h5, h6 {
   color: #DB4437;
 }
 
-/* Responsive Design */
+/* ===============================
+   响应式设计 - 移动端优化
+   =============================== */
 @media (max-width: 768px) {
   /* 全局调整 */
   #app {
@@ -734,7 +743,14 @@ h1, h2, h3, h4, h5, h6 {
 
   /* Hero 区域优化 */
   .hero {
-    padding: 32px 20px;
+    padding: 40px 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero::before,
+  .hero::after {
+    width: 80px;
+    height: 80px;
   }
 
   .hero h1 {
@@ -743,7 +759,8 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .hero-subtitle {
-    font-size: 16px;
+    font-size: 14px;
+    margin-bottom: 24px;
   }
 
   .hero-tags {
@@ -751,7 +768,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .hero-tag {
-    padding: 8px 16px;
+    padding: 8px 12px;
     font-size: 12px;
   }
 
@@ -760,10 +777,14 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     gap: 12px;
     padding: 16px;
+    margin-bottom: 24px;
   }
 
   .control-item {
     width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .control-item select {
@@ -771,15 +792,27 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   /* Demo 按钮优化 */
+  .demo-section {
+    padding: 24px 20px;
+    margin-bottom: 24px;
+  }
+
+  .demo-header {
+    margin-bottom: 20px;
+  }
+
+  .demo-header h2 {
+    font-size: 24px;
+  }
+
+  .demo-header p {
+    font-size: 14px;
+  }
+
   .demo-buttons {
     flex-direction: column;
     gap: 8px;
-    padding: 16px;
-  }
-
-  .demo-buttons h3 {
-    font-size: 18px;
-    text-align: center;
+    margin-bottom: 24px;
   }
 
   .btn-demo {
@@ -788,20 +821,78 @@ h1, h2, h3, h4, h5, h6 {
     border-bottom: 2px solid #1E293B;
     padding: 14px 20px;
     font-size: 14px;
+    text-align: center;
   }
 
   .btn-demo:last-child {
     border-bottom: none;
   }
 
+  /* 功能卡片网格优化 */
+  .feature-grid {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+
+  .feature-card {
+    padding: 24px;
+    border-right: none;
+    border-bottom: 2px solid #E2E8F0;
+  }
+
+  .feature-card:last-child {
+    border-bottom: none;
+  }
+
+  .feature-card h3 {
+    font-size: 18px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  .feature-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
   /* 聊天区域优化 */
   .chat-container {
     padding: 20px 16px;
+    margin-bottom: 24px;
+  }
+
+  .chat-container::before {
+    width: 40px;
+    height: 40px;
   }
 
   .messages {
     max-height: 50vh;
     padding: 12px;
+  }
+
+  .message {
+    margin-bottom: 20px;
+  }
+
+  .message-header {
+    margin-bottom: 8px;
+  }
+
+  .role-badge {
+    font-size: 11px;
+  }
+
+  .timestamp {
+    font-size: 10px;
   }
 
   .message-content {
@@ -828,29 +919,26 @@ h1, h2, h3, h4, h5, h6 {
     padding: 14px;
   }
 
-  /* 功能卡片网格优化 */
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .feature-card {
-    padding: 24px;
-    border-right: none;
-    border-bottom: 2px solid #E2E8F0;
-  }
-
-  .feature-card:last-child {
-    border-bottom: none;
-  }
-
   /* 学习部分优化 */
   .learning-section {
     padding: 32px 20px;
+    margin-bottom: 24px;
+  }
+
+  .learning-section::before,
+  .learning-section::after {
+    width: 60px;
+    height: 60px;
   }
 
   .learning-section h2 {
-    font-size: 28px;
+    font-size: 24px;
     margin-bottom: 24px;
+  }
+
+  .learning-section h2::after {
+    width: 120px;
+    height: 3px;
   }
 
   .learning-cards {
@@ -868,12 +956,17 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .learning-card h3 {
-    font-size: 18px;
+    font-size: 16px;
   }
 
-  .learning-card p,
+  .learning-card p {
+    font-size: 13px;
+    color: #64748B;
+  }
+
   .learning-card li {
     font-size: 13px;
+    color: #475569;
   }
 
   .learning-card table {
@@ -885,6 +978,15 @@ h1, h2, h3, h4, h5, h6 {
     padding: 8px;
   }
 
+  .workflow-steps {
+    gap: 0;
+  }
+
+  .step {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
   /* Footer 优化 */
   .footer {
     padding: 20px;
@@ -893,6 +995,85 @@ h1, h2, h3, h4, h5, h6 {
   .footer a {
     display: inline-block;
     margin: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+/* 超小屏幕优化 */
+@media (max-width: 480px) {
+  #app {
+    padding: 12px 8px;
+  }
+
+  .hero {
+    padding: 32px 16px;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+  }
+
+  .hero-tag {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .demo-header h2 {
+    font-size: 20px;
+  }
+
+  .feature-card {
+    padding: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 16px;
+  }
+
+  .chat-container {
+    padding: 16px 12px;
+  }
+
+  .messages {
+    padding: 8px;
+  }
+
+  .message-content {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .input-field {
+    padding: 10px 14px;
+  }
+
+  .btn-send {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .learning-section {
+    padding: 24px 16px;
+  }
+
+  .learning-section h2 {
+    font-size: 20px;
+  }
+
+  .learning-card {
+    padding: 16px;
+  }
+
+  .learning-card h3 {
+    font-size: 14px;
+  }
+
+  .learning-card p,
+  .learning-card li {
     font-size: 12px;
   }
 }

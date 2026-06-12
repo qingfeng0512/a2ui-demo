@@ -313,6 +313,169 @@ export class A2UIBuilder {
       }
     };
   }
+
+  /**
+   * 创建表格组件
+   */
+  createTable(options) {
+    const {
+      id,
+      title,
+      columns = [],
+      data = [],
+      sortable = false,
+      hoverable = true,
+      pagination = false,
+      pageSize = 10
+    } = options;
+
+    return {
+      type: 'table',
+      id: id,
+      properties: {
+        title: title,
+        sortable: sortable,
+        hoverable: hoverable,
+        pagination: pagination,
+        pageSize: pageSize
+      },
+      columns: columns,
+      data: data
+    };
+  }
+
+  /**
+   * 创建表格列
+   */
+  createTableColumn(options) {
+    const {
+      key,
+      label,
+      sortable = false,
+      type = 'text', // text | badge | action
+      render,
+      badgeStyle,
+      actions = []
+    } = options;
+
+    return {
+      key: key,
+      label: label,
+      sortable: sortable,
+      type: type,
+      render: render,
+      badgeStyle: badgeStyle,
+      actions: actions
+    };
+  }
+
+  /**
+   * 创建步骤条组件
+   */
+  createSteps(options) {
+    const {
+      id,
+      title,
+      steps = [],
+      current = 0,
+      direction = 'horizontal', // horizontal | vertical
+      showActions = false
+    } = options;
+
+    return {
+      type: 'steps',
+      id: id,
+      properties: {
+        title: title,
+        current: current,
+        direction: direction,
+        showActions: showActions
+      },
+      steps: steps
+    };
+  }
+
+  /**
+   * 创建步骤项
+   */
+  createStep(options) {
+    const {
+      id,
+      title,
+      description,
+      status = 'pending' // pending | active | completed
+    } = options;
+
+    return {
+      id: id,
+      title: title,
+      description: description,
+      status: status
+    };
+  }
+
+  /**
+   * 创建标签页组件
+   */
+  createTabs(options) {
+    const {
+      id,
+      tabs = [],
+      defaultActive = 0
+    } = options;
+
+    return {
+      type: 'tabs',
+      id: id,
+      properties: {
+        defaultActive: defaultActive
+      },
+      tabs: tabs
+    };
+  }
+
+  /**
+   * 创建标签页项
+   */
+  createTab(options) {
+    const {
+      id,
+      label,
+      children = []
+    } = options;
+
+    return {
+      id: id,
+      label: label,
+      children: children
+    };
+  }
+
+  /**
+   * 创建对话框组件
+   */
+  createModal(options) {
+    const {
+      id,
+      title,
+      children = [],
+      actions = [],
+      closable = true,
+      width = '600px'
+    } = options;
+
+    return {
+      type: 'modal',
+      id: id,
+      properties: {
+        title: title,
+        closable: closable,
+        width: width
+      },
+      children: children,
+      actions: actions
+    };
+  }
 }
 
 // 导出单例

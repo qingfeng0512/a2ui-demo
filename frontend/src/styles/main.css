@@ -645,7 +645,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .learning-card p {
   font-size: 14px;
-  color: #E2E8F0;
+  color: #475569;
   margin: 12px 0;
 }
 
@@ -657,7 +657,7 @@ h1, h2, h3, h4, h5, h6 {
 .learning-card li {
   margin: 12px 0;
   font-size: 14px;
-  color: #F8FAFC;
+  color: #334155;
 }
 
 .learning-card table {

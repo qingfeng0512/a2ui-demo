@@ -204,7 +204,7 @@ app.get('/api/demo/restaurants', (req, res) => {
       cuisine: '火锅',
       rating: 4.8,
       distance: '1.2km',
-      price: '￥￥',
+      price: '￥110',
       image: '/header.jpg'
     },
     {
@@ -213,7 +213,7 @@ app.get('/api/demo/restaurants', (req, res) => {
       cuisine: '川菜',
       rating: 4.6,
       distance: '0.8km',
-      price: '￥',
+      price: '￥123',
       image: '/header.jpg'
     },
     {
@@ -222,7 +222,7 @@ app.get('/api/demo/restaurants', (req, res) => {
       cuisine: '日料',
       rating: 4.9,
       distance: '2.1km',
-      price: '￥￥￥',
+      price: '￥229',
       image: '/header.jpg'
     }
   ];

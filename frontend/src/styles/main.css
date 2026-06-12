@@ -47,24 +47,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Hero Section - Bold and Striking */
-.hero {
+.app-header {
   position: relative;
   text-align: center;
-  padding: 80px 48px;
-  background: #0F172A; /* Dark background for contrast */
-  border-radius: 0; /* No rounded corners - Art Deco */
-  margin-bottom: 48px;
-  /* Decorative geometric border */
+  padding: 48px 48px 48px;
+  background: #0F172A;
+  border-radius: 0;
+  margin-bottom: 32px;
   border: 4px solid #0F172A;
-  /* Gradient overlay */
-  background: 
-    linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-  /* Art Deco decorative elements */
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
   overflow: hidden;
 }
 
-/* Art Deco decorative shapes */
-.hero::before {
+.app-header::before {
   content: '';
   position: absolute;
   top: 0;
@@ -76,7 +71,7 @@ h1, h2, h3, h4, h5, h6 {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.hero::after {
+.app-header::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -88,100 +83,144 @@ h1, h2, h3, h4, h5, h6 {
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-.hero h1 {
-  font-size: 56px;
-  font-weight: 900;
-  margin: 0 0 20px 0;
-  color: #FFFFFF;
-  letter-spacing: -0.04em;
-  /* Art Deco underline */
+.header-content {
   position: relative;
-  display: inline-block;
-}
-
-/* Art Deco decorative underline */
-.hero h1::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #4285F4 0%, #DB4437 50%, #F4B400 100%);
-}
-
-.hero-subtitle {
-  font-size: 20px;
-  color: #E2E8F0;
-  margin: 0 0 40px 0;
-  font-weight: 400;
-}
-
-.hero-tags {
+  z-index: 1;
   display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.hero-tag {
-  padding: 12px 24px;
-  background: transparent;
-  border: 2px solid #FFFFFF;
-  border-radius: 0; /* No rounded corners */
-  font-size: 14px;
-  color: #FFFFFF;
-  font-weight: 500;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.3s ease;
-}
-
-.hero-tag:hover {
-  background: #4285F4;
-  border-color: #4285F4;
-  color: white;
-}
-
-/* Control Panel - Minimal and Functional */
-.control-panel {
-  display: flex;
-  gap: 24px;
-  background: white;
-  padding: 20px 24px;
-  border-radius: 0;
-  margin-bottom: 48px;
-  /* Art Deco border */
-  border: 2px solid #E2E8F0;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.control-item {
+.header-title {
+  flex: 1;
+  text-align: center;
+}
+
+.header-controls {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.control-item label {
-  font-weight: 700;
-  color: #0F172A;
-  font-size: 14px;
-  font-family: 'Archivo Black', sans-serif;
-}
-
-.control-item select {
-  padding: 10px 16px;
-  border: 2px solid #E2E8F0;
+.model-select {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 0;
-  font-size: 14px;
+  font-size: 12px;
   font-family: 'DM Sans', sans-serif;
-  background: white;
-  color: #0F172A;
+  background: rgba(255, 255, 255, 0.1);
+  color: #E2E8F0;
   transition: border-color 0.2s ease;
+  min-width: 120px;
 }
 
-.control-item select:focus {
+.model-select:focus {
   outline: none;
   border-color: #4285F4;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.model-select option {
+  background: #0F172A;
+  color: #E2E8F0;
+}
+
+.btn-clear {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  transition: all 0.2s ease;
+}
+
+.btn-clear:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Hero compatible styles (when used with .app-header) */
+.hero h1 {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0 0 8px 0;
+  color: #FFFFFF;
+  letter-spacing: -0.04em;
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  color: #94A3B8;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Tab Bar - Top Navigation */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  background: #0F172A;
+  border-radius: 0;
+  margin-bottom: 32px;
+  border: 3px solid #0F172A;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: #94A3B8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-right: 2px solid #1E293B;
+  background: #0F172A;
+  user-select: none;
+}
+
+.tab-item:last-child {
+  border-right: none;
+}
+
+.tab-item:hover {
+  background: #1E293B;
+  color: #E2E8F0;
+}
+
+.tab-item.active {
+  background: #4285F4;
+  color: white;
+  position: relative;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: white;
+}
+
+.tab-content {
+  animation: fadeInTab 0.3s ease;
+}
+
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Feature Grid - Geometric Card Layout */
@@ -741,54 +780,46 @@ h1, h2, h3, h4, h5, h6 {
     padding: 16px 12px;
   }
 
-  /* Hero 区域优化 */
-  .hero {
-    padding: 40px 20px;
+  /* Header 区域优化 */
+  .app-header {
+    padding: 24px 20px;
     margin-bottom: 24px;
   }
 
-  .hero::before,
-  .hero::after {
-    width: 80px;
-    height: 80px;
+  .app-header::before,
+  .app-header::after {
+    width: 60px;
+    height: 60px;
   }
 
-  .hero h1 {
-    font-size: 28px;
+  .header-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .header-title {
+    text-align: center;
+  }
+
+  .app-header h1 {
+    font-size: 24px;
     letter-spacing: -0.02em;
   }
 
+  .app-header .subtitle,
   .hero-subtitle {
-    font-size: 14px;
-    margin-bottom: 24px;
+    font-size: 13px;
+    margin-bottom: 0;
   }
 
-  .hero-tags {
-    gap: 8px;
-  }
-
-  .hero-tag {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-
-  /* 控制面板优化 */
-  .control-panel {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    margin-bottom: 24px;
-  }
-
-  .control-item {
+  .header-controls {
     width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    justify-content: center;
   }
 
-  .control-item select {
+  .model-select {
     width: 100%;
+    max-width: 200px;
   }
 
   /* Demo 按钮优化 */
@@ -1005,21 +1036,32 @@ h1, h2, h3, h4, h5, h6 {
     padding: 12px 8px;
   }
 
-  .hero {
-    padding: 32px 16px;
+  /* Header 超小屏优化 */
+  .app-header {
+    padding: 20px 16px;
   }
 
-  .hero h1 {
-    font-size: 24px;
+  .app-header h1 {
+    font-size: 20px;
   }
 
+  .app-header .subtitle,
   .hero-subtitle {
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .hero-tag {
-    padding: 6px 10px;
+  .header-controls {
+    gap: 8px;
+  }
+
+  .model-select {
+    min-width: 100px;
     font-size: 11px;
+  }
+
+  .btn-clear {
+    width: 28px;
+    height: 28px;
   }
 
   .demo-header h2 {
